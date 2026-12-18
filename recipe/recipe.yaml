@@ -1,0 +1,59 @@
+schema_version: 1
+
+context:
+  version: "8.1.0"
+
+package:
+  name: pydash
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pydash/pydash-${{ version }}.tar.gz
+  sha256: 30914c3e9d377ea2cd0d3c0a4f252889b08392f730a5eb4d117e5b598cdf1d52
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - typing-extensions >3.10,!=4.6.0
+
+tests:
+  - python:
+      imports:
+        - pydash
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      interpreter: python
+      content: |
+        from pydash import get
+
+        assert get({"outer": {"inner": 42}}, "outer.inner") == 42
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/dgilland/pydash
+  repository: https://github.com/dgilland/pydash
+  documentation: https://pydash.readthedocs.io/en/latest/
+  license: MIT
+  license_file: LICENSE.rst
+  summary: Functional Python utility library inspired by Lodash
+  description: Utilities for working with collections, objects, and strings in Python.
+
+extra:
+  recipe-maintainers:
+    - souravsingh
+    - dbast
